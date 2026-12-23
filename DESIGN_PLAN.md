@@ -61,7 +61,7 @@ Critical fast-moving bodies use continuous collision detection. Static scenery r
 ## Research basis
 
 - Unity Wheel Collider documentation: https://docs.unity3d.com/6000.0/Documentation/Manual/class-WheelCollider.html
-- Unity collision-mode guidance: https://docs.unity3d.com/current/Manual/physics-optimization-cpu-rigidbody-collision-modes.html
+- Unity collision-mode guidance: https://docs.unity3d.com/6000.0/Documentation/Manual/physics-optimization-cpu-rigidbody-collision-modes.html
 - Unity Cinemachine documentation: https://docs.unity3d.com/Manual/com.unity.cinemachine.html
-- Unity Input System overview: https://docs.unity3d.com/Manual/com.unity.inputsystem.html
+- Unity Input System overview: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/manual/index.html
 - Classic motorcycle-combat structure research: point-to-point racing, nearby directional combat, health, crashes and progression
