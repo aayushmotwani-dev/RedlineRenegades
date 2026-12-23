@@ -4,6 +4,12 @@ Redline Renegades is an original 3D arcade motorcycle-combat racing vertical sli
 
 The second presentation pass adds a procedural late-afternoon sky, aerial perspective, balanced three-tone ambient lighting, restrained color grading, micro-normal road detail, reflective roadside markers, curve chevrons, refined motorcycle construction and correctly animated traffic wheels.
 
+![Racing up the mountain road, position 4 of 6](Preview/Gameplay.png)
+
+| Starting grid | Title screen |
+|---|---|
+| ![Six riders on the starting grid](Preview/StartingGrid.png) | ![Title screen with objective and controls](Preview/Title.png) |
+
 ## Play the Windows build
 
 1. Download or unzip `Builds/RedlineRenegades-Windows.zip`.
@@ -36,7 +42,7 @@ No installation, Unity account or VR headset is required for the Windows build.
 
 To make a fresh Windows build, use **Redline Renegades > Build Windows Demo** in Unity’s top menu. The executable is written to `Build/Windows` (generated locally and not committed; the committed copy is `Builds/RedlineRenegades-Windows.zip`).
 
-## What to demonstrate in an interview
+## Technical highlights
 
 - The point-to-point race uses Catmull–Rom route sampling for road generation, rider progress, lane positions, traffic and safe recovery.
 - The motorcycle is an actively stabilized Rigidbody tuned for arcade readability, with speed-sensitive steering, lean, boost and continuous collision detection.
