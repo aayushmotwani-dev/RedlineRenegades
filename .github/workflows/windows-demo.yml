@@ -1,0 +1,58 @@
+name: Verify Windows demo
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ZIP: Builds/RedlineRenegades-Windows.zip
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check scene, packages and Windows player files
+        run: |
+          test -s Assets/Redline/Scenes/RedlineRenegades.unity
+          python -m json.tool Packages/manifest.json > /dev/null
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import PurePosixPath
+          with zipfile.ZipFile(os.environ['ZIP']) as z:
+              if z.testzip() is not None:
+                  raise ValueError('Corrupt archive')
+              paths = {PurePosixPath(f.filename.replace(chr(92), '/')) for f in z.infolist() if f.file_size}
+              if any(p.is_absolute() or '..' in p.parts for p in paths):
+                  raise ValueError('Unexpected archive path')
+              player, = [p for p in paths if p.name == 'RedlineRenegades.exe']
+              for file in ['UnityPlayer.dll', 'RedlineRenegades_Data/globalgamemanagers']:
+                  if player.parent / file not in paths:
+                      raise ValueError('Missing ' + file)
+          PY
+      - name: Generate SHA-256 checksum
+        run: |
+          cd Builds
+          sha256sum "$(basename "$ZIP")" > SHA256SUMS.txt
+          cat SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[release-demo]')))
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish verified Windows archive and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd Builds
+          archive="$(basename "$ZIP")"
+          sha256sum "$archive" > SHA256SUMS.txt
+          gh release create "demo-$GITHUB_RUN_NUMBER" "$archive" SHA256SUMS.txt --target "$GITHUB_SHA" --title "Redline Renegades · Windows demo #$GITHUB_RUN_NUMBER" --notes "Unsigned Windows demo. Compare the ZIP with SHA256SUMS.txt before extracting. See the README for screenshots, controls and Unity source instructions."
