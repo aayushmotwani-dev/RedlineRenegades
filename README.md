@@ -12,11 +12,17 @@ The second presentation pass adds a procedural late-afternoon sky, aerial perspe
 
 ## Play the Windows build
 
-1. Download or unzip `Builds/RedlineRenegades-Windows.zip`.
-2. Double-click `RedlineRenegades.exe` inside the extracted folder.
-3. If Windows SmartScreen appears, choose **More info**, then **Run anyway**. This can happen with unsigned portfolio builds.
-4. Leave the game at 1280×720 or resize the window. The HUD scales with the window.
-5. Press **Enter** on the title screen.
+Download the Windows ZIP and `SHA256SUMS.txt` from the [latest release](https://github.com/aayushmotwani-dev/RedlineRenegades/releases/latest). The Windows player is unsigned. You can also preview the screenshots above or open the source in Unity.
+
+In PowerShell, from the download folder, run
+
+```powershell
+Get-FileHash .\RedlineRenegades-Windows.zip -Algorithm SHA256
+```
+
+Compare the hash with the entry in `SHA256SUMS.txt`. A match checks file integrity. If the values differ or Windows blocks the app, stop and use the Unity source instructions below.
+
+Extract the entire ZIP. If you trust the source, open `RedlineRenegades.exe` and press **Enter** on the title screen. The HUD scales with the window.
 
 No installation, Unity account or VR headset is required for the Windows build.
 
