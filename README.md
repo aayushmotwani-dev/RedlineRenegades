@@ -68,6 +68,10 @@ The game is an original genre exercise. It does not include Road Rash names, cha
 
 See `DESIGN_PLAN.md` for the design rationale, architecture and quality gates.
 
+## License
+
+[MIT](LICENSE) for my own code. The Kenney props and the motorcycle by Teh_Bucket (both CC0) and the Oxanium font (SIL Open Font License) keep their own licenses, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ---
 
 [Aayush Motwani](https://github.com/aayushmotwani-dev) · [Engineering portfolio](https://aayushmotwani.vercel.app/)
