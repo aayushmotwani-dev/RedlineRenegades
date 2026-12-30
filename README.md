@@ -1,8 +1,10 @@
-# Redline Renegades
+# Redline Renegades — 3D motorcycle racing in Unity and C#
 
-Redline Renegades is an original 3D arcade motorcycle-combat racing vertical slice built in Unity 6000.5.3f1. Race five rivals up a 2.1 km mountain pass, trade directional strikes, dodge civilian traffic and preserve enough rider health and bike integrity to reach the summit.
+[Download the Windows build](https://github.com/aayushmotwani-dev/RedlineRenegades/releases/latest)
 
-The second presentation pass adds a procedural late-afternoon sky, aerial perspective, balanced three-tone ambient lighting, restrained color grading, micro-normal road detail, reflective roadside markers, curve chevrons, refined motorcycle construction and correctly animated traffic wheels.
+Race five rivals up a 2.1 km mountain pass. You can strike to either side, dodge traffic and manage damage to both the bike and rider. I built this playable slice in Unity 6000.5.3f1.
+
+The scene uses a procedural late-afternoon sky, aerial perspective, balanced three-tone ambient lighting, restrained color grading, micro-normal road detail, reflective roadside markers, curve chevrons, refined motorcycle construction and correctly animated traffic wheels.
 
 ![Racing up the mountain road, position 4 of 6](Preview/Gameplay.png)
 
@@ -65,3 +67,7 @@ The road, terrain meshes, bike/rider models, materials, effects and audio are co
 The game is an original genre exercise. It does not include Road Rash names, characters, locations, UI, music or art.
 
 See `DESIGN_PLAN.md` for the design rationale, architecture and quality gates.
+
+---
+
+[Aayush Motwani](https://github.com/aayushmotwani-dev) · [Engineering portfolio](https://aayushmotwani.vercel.app/)
